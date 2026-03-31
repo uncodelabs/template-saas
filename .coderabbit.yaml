@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# Stack: SaaS — Next.js + Supabase + Vercel
+
+language: "pt-BR"
+early_access: false
+
+reviews:
+  profile: "chill"
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_details: false
+  collapse_walkthrough: true
+
+auto_review:
+  enabled: true
+  drafts: false
+
+path_filters:
+  - "!**/node_modules/**"
+  - "!**/.next/**"
+  - "!**/*.snap"
+  - "!**/dist/**"
+  - "!**/*.min.js"
+  - "!**/generated/**"
+  - "!**/*.lock"
+
+path_instructions:
+  - path: "**/*.{tsx,jsx}"
+    instructions: |
+      Verifique: hooks do React usados corretamente, acessibilidade básica (alt em imagens,
+      labels em inputs), loading states em operações assíncronas.
+      Ignore preferências de formatação e estilo.
+  - path: "**/api/**"
+    instructions: |
+      Verifique: validação de input, tratamento de erros HTTP, e se há exposição
+      acidental de dados sensíveis (tokens, CPF, dados de pagamento).
+  - path: "**/checkout/**"
+    instructions: |
+      Prioridade alta. Foque em segurança, validação de formulários de pagamento
+      e tratamento correto de erros de transação.
+
+ignore_title_keywords:
+  - "WIP"
+  - "DO NOT MERGE"
+  - "wip"
+  - "chore"
+
+base_branches:
+  - "main"
+  - "develop"
+
+chat:
+  auto_reply: true
